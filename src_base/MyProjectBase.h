@@ -16,6 +16,7 @@
 #include <wx/font.h>
 #include <wx/colour.h>
 #include <wx/settings.h>
+#include <wx/filepicker.h>
 #include <wx/sizer.h>
 #include <wx/statbox.h>
 #include <wx/button.h>
@@ -36,19 +37,23 @@ class MainDialog : public wxFrame
 
 	protected:
 		wxTextCtrl* TC_RootFolder;
+		wxDirPickerCtrl* m_dirPicker1;
 		wxTextCtrl* TC_MBtileFname;
+		wxFilePickerCtrl* m_filePicker1;
 		wxButton* BN_Go;
 		wxStaticText* m_staticText4;
 		wxTextCtrl* TC_TileCount;
 		wxTextCtrl* TC_Debug;
 
 		// Virtual event handlers, override them in your derived class
+		virtual void m_dirPicker1OnDirChanged( wxFileDirPickerEvent& event ) { event.Skip(); }
+		virtual void m_filePicker1OnFileChanged( wxFileDirPickerEvent& event ) { event.Skip(); }
 		virtual void BN_GoOnButtonClick( wxCommandEvent& event ) { event.Skip(); }
 
 
 	public:
 
-		MainDialog( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = _("MBTile Builder"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 500,300 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
+		MainDialog( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = _("MBTile Builder"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 759,571 ), long style = wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL );
 
 		~MainDialog();
 

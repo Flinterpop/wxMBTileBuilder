@@ -396,11 +396,96 @@ public:
         sqlite3_finalize(stmt);
     }
 
+    bool initWrite()
+    {
+        char* zErrMsg = 0;
+        int rc = sqlite3_open(AppIni_dbName.c_str(), &db);
+        if (rc)
+        {
+            wxLogMessage("\tCan't open database: %s", sqlite3_errmsg(db));
+            sqlite3_close(db);
+            return false;
+        }
+
+        // Prepare statement
+        const char* insert_sql = "INSERT INTO tiles (zoom_level, tile_column, tile_row, tile_data) VALUES (?,?,?,?);";
+       
+        rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, nullptr);
+        if (rc != SQLITE_OK) {
+            wxLogMessage("Failed to prepare statement: %s ", sqlite3_errmsg(db));
+            return 1;
+        }
+
+
+
+    }
+
+    void _sqlite3_finalize()
+    {
+        sqlite3_finalize(stmt);
+    }
+
+
     bool insertTileBlob(int z, int row, int col, std::vector<char> blob)
     {
-        //std::string AppIni_dbName = "MBTileBlunt.db";
 
-        sqlite3* db;
+/*
+        // Prepare statement
+        const char* insert_sql = "INSERT INTO tiles (zoom_level, tile_column, tile_row, tile_data) VALUES (?,?,?,?);";
+        rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, nullptr);
+        if (rc != SQLITE_OK) {
+            std::cerr << "Failed to prepare statement: " << sqlite3_errmsg(db) << std::endl;
+            return 1;
+        }
+        */
+
+        // Bind ns data
+        int rc = sqlite3_bind_int(stmt, 1, z);
+        if (rc != SQLITE_OK) {
+            wxLogMessage("Failed to bind text: %s" , sqlite3_errmsg(db));
+            sqlite3_finalize(stmt);
+            return 1;
+        }
+        // Bind ns data
+        rc = sqlite3_bind_int(stmt, 2, col);
+        if (rc != SQLITE_OK) {
+            wxLogMessage("Failed to bind text: %s",sqlite3_errmsg(db));
+            sqlite3_finalize(stmt);
+            return 1;
+        }
+
+        // Bind ns data
+        rc = sqlite3_bind_int(stmt, 3, row);
+        if (rc != SQLITE_OK) {
+            wxLogMessage("Failed to bind text: %s", sqlite3_errmsg(db));
+            sqlite3_finalize(stmt);
+            return 1;
+        }
+
+        // Bind BLOB data
+        rc = sqlite3_bind_blob(stmt, 4, blob.data(), static_cast<int>(blob.size()), SQLITE_STATIC);
+        if (rc != SQLITE_OK) {
+            wxLogMessage("Failed to bind blob: %s",sqlite3_errmsg(db));
+            sqlite3_finalize(stmt);
+            return 1;
+        }
+
+        // Execute statement
+        rc = sqlite3_step(stmt);
+        if (rc != SQLITE_DONE) {
+            wxLogMessage("Execution failed: %s", sqlite3_errmsg(db));
+        }
+        //else std::cout << "BLOB inserted successfully." << std::endl;
+
+        sqlite3_reset(stmt);
+
+    }
+
+
+
+    
+    /*rtTileBlob(int z, int row, int col, std::vector<char> blob)
+    {
         char* zErrMsg = 0;
         int rc = sqlite3_open(AppIni_dbName.c_str(), &db);
         if (rc)
@@ -412,16 +497,12 @@ public:
 
 
         // Prepare statement
-        sqlite3_stmt* stmt;
+        //sqlite3_stmt* stmt;
         const char* insert_sql = "INSERT INTO tiles (zoom_level, tile_column, tile_row, tile_data) VALUES (?,?,?,?);";
 
-        //"INSERT INTO images (name, data) VALUES (?, ?);";
-
         rc = sqlite3_prepare_v2(db, insert_sql, -1, &stmt, nullptr);
-        //int rc = sqlite3_prepare_v2(db, insert_sql, -1, nullptr, nullptr);
         if (rc != SQLITE_OK) {
             std::cerr << "Failed to prepare statement: " << sqlite3_errmsg(db) << std::endl;
-            //sqlite3_close(db);
             return 1;
         }
 
@@ -431,7 +512,6 @@ public:
         if (rc != SQLITE_OK) {
             std::cerr << "Failed to bind text: " << sqlite3_errmsg(db) << std::endl;
             sqlite3_finalize(stmt);
-            //sqlite3_close(db);
             return 1;
         }
         // Bind ns data
@@ -439,7 +519,6 @@ public:
         if (rc != SQLITE_OK) {
             std::cerr << "Failed to bind text: " << sqlite3_errmsg(db) << std::endl;
             sqlite3_finalize(stmt);
-            //sqlite3_close(db);
             return 1;
         }
         // Bind ns data
@@ -447,21 +526,16 @@ public:
         if (rc != SQLITE_OK) {
             std::cerr << "Failed to bind text: " << sqlite3_errmsg(db) << std::endl;
             sqlite3_finalize(stmt);
-            //sqlite3_close(db);
             return 1;
         }
-
 
         // Bind BLOB data
         rc = sqlite3_bind_blob(stmt, 4, blob.data(), static_cast<int>(blob.size()), SQLITE_STATIC);
         if (rc != SQLITE_OK) {
             std::cerr << "Failed to bind blob: " << sqlite3_errmsg(db) << std::endl;
             sqlite3_finalize(stmt);
-            //sqlite3_close(db);
             return 1;
         }
-
-
 
         // Execute statement
         rc = sqlite3_step(stmt);
@@ -472,10 +546,12 @@ public:
             std::cout << "BLOB inserted successfully." << std::endl;
         }
 
+
         sqlite3_finalize(stmt);
 
 
     }
+    */
 
 
  //query and use DB

@@ -29,6 +29,8 @@ class MyDialog : public MainDialog
 {
 	protected:
 		void BN_GoOnButtonClick( wxCommandEvent& event );
+		void m_dirPicker1OnDirChanged(wxFileDirPickerEvent& event) override;
+		void m_filePicker1OnFileChanged(wxFileDirPickerEvent& event) override;
 
 		int zoomCount[30]{};
 

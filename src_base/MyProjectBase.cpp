@@ -14,7 +14,7 @@ MainDialog::MainDialog( wxWindow* parent, wxWindowID id, const wxString& title, 
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
 
 	wxBoxSizer* bSizer2;
-	bSizer2 = new wxBoxSizer( wxHORIZONTAL );
+	bSizer2 = new wxBoxSizer( wxVERTICAL );
 
 	wxBoxSizer* bSizer6;
 	bSizer6 = new wxBoxSizer( wxVERTICAL );
@@ -25,6 +25,9 @@ MainDialog::MainDialog( wxWindow* parent, wxWindowID id, const wxString& title, 
 	TC_RootFolder = new wxTextCtrl( sbSizer1->GetStaticBox(), wxID_ANY, _("C:\\source_im\\ImGUI_DX11_Template_Nov2025\\runFolder\\tiles\\osm"), wxDefaultPosition, wxDefaultSize, 0 );
 	sbSizer1->Add( TC_RootFolder, 0, wxALL|wxEXPAND, 5 );
 
+	m_dirPicker1 = new wxDirPickerCtrl( sbSizer1->GetStaticBox(), wxID_ANY, wxT("C:\\source_im\\ImGUI_DX11_Template_Nov2025\\runFolder\\tiles\\osm"), _("Select a folder"), wxDefaultPosition, wxDefaultSize, wxDIRP_DEFAULT_STYLE );
+	sbSizer1->Add( m_dirPicker1, 0, wxALL|wxEXPAND, 5 );
+
 
 	bSizer6->Add( sbSizer1, 0, wxEXPAND, 5 );
 
@@ -34,6 +37,9 @@ MainDialog::MainDialog( wxWindow* parent, wxWindowID id, const wxString& title, 
 	TC_MBtileFname = new wxTextCtrl( sbSizer5->GetStaticBox(), wxID_ANY, _("BigDB.mbtiles"), wxDefaultPosition, wxDefaultSize, 0 );
 	sbSizer5->Add( TC_MBtileFname, 0, wxALL|wxEXPAND, 5 );
 
+	m_filePicker1 = new wxFilePickerCtrl( sbSizer5->GetStaticBox(), wxID_ANY, wxT("C:\\source_im\\ImGUI_DX11_Template_Nov2025\\runFolder\\mbtiles\\TIleDB.mbtiles"), _("Select a file"), _("*.*"), wxDefaultPosition, wxDefaultSize, wxFLP_SAVE|wxFLP_USE_TEXTCTRL );
+	sbSizer5->Add( m_filePicker1, 0, wxALL|wxEXPAND, 5 );
+
 
 	bSizer6->Add( sbSizer5, 0, wxEXPAND, 5 );
 
@@ -41,7 +47,7 @@ MainDialog::MainDialog( wxWindow* parent, wxWindowID id, const wxString& title, 
 	bSizer6->Add( BN_Go, 0, wxALL, 5 );
 
 
-	bSizer2->Add( bSizer6, 1, wxEXPAND, 5 );
+	bSizer2->Add( bSizer6, 0, wxEXPAND, 5 );
 
 	wxBoxSizer* bSizer5;
 	bSizer5 = new wxBoxSizer( wxVERTICAL );
@@ -84,6 +90,8 @@ MainDialog::MainDialog( wxWindow* parent, wxWindowID id, const wxString& title, 
 	this->Centre( wxBOTH );
 
 	// Connect Events
+	m_dirPicker1->Connect( wxEVT_COMMAND_DIRPICKER_CHANGED, wxFileDirPickerEventHandler( MainDialog::m_dirPicker1OnDirChanged ), NULL, this );
+	m_filePicker1->Connect( wxEVT_COMMAND_FILEPICKER_CHANGED, wxFileDirPickerEventHandler( MainDialog::m_filePicker1OnFileChanged ), NULL, this );
 	BN_Go->Connect( wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler( MainDialog::BN_GoOnButtonClick ), NULL, this );
 }
 
